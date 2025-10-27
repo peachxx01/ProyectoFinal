@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Control</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="dashboard-page">
+    <header>
+      <h1>Restaurant Management</h1>
+    </header>
+
+    <main>
+      <div class="main-content">
+        <h2>Which content do you want to manage?</h2>
+
+        <div class="grid">
+          <a
+            href="{{ url_for('routes_employees.get_employees') }}"
+            class="card"
+          >
+            <div class="icon">👥</div>
+            <p>Gestionar Empleados</p>
+          </a>
+          <div class="card">
+            <div class="icon">📦</div>
+            <p>Proveedores</p>
+          </div>
+          <div class="card">
+            <div class="icon">🍽️</div>
+            <p>Inventario</p>
+          </div>
+          <div class="card">
+            <div class="icon">📊</div>
+            <p>Reportes</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
