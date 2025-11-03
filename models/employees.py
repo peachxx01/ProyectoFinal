@@ -1,5 +1,5 @@
 from models.db import db
-from werkzeug.security import generate_password_hash, check_password_hash
+#from werkzeug.security import generate_password_hash, check_password_hash
 
 class Employee(db.Model):
     id =db.Column(db.Integer, primary_key=True)
@@ -7,26 +7,25 @@ class Employee(db.Model):
     surname= db.Column (db.String(80), nullable=False)
     password= db.Column (db.String(20), unique=True, nullable=False)
     email= db.Column (db.String(100), unique=True, nullable=False)
-    role=db.Column (db.String(20), nullable=False)
+    #role=db.Column (db.String(20), nullable=False)
 
-    def __init__ (self, name, surname, email, password, role):
+    def __init__ (self, name, surname, email, password):
         self.name=name
         self.surname=surname
         self.email=email
         self.password=password
-        self.role=role
+       
 
     def serialize (self):
         return{
             'id': self.id,
             'name': self.name,
             'surname': self.surname,
-            'email': self.email,
-            'role': self.role   
+            'email': self.email 
         }
     
-    def hash_password(self, password):
-        return generate_password_hash(password)
+    #def hash_password(self, password):
+        #self.passwordg= generate_password_hash(password)
     
-    def verify_password(self, password):
-        return check_password_hash(self.password, password)
+    #def verify_password(self, password):
+        #return check_password_hash(self.password, password)

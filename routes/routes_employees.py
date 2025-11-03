@@ -32,6 +32,8 @@ def update_employee(employee_id):
     employee.surname = request.form['surname']
     employee.email = request.form['email']
     employee.password = request.form['password']
+    #employee.role = request.form['role']
+
     db.session.commit()
 
     return redirect(url_for('routes_employees.get_employees'))
@@ -43,6 +45,7 @@ def create_employee():
         surname = request.form['surname']
         email = request.form['email']
         password = request.form['password']
+        #role = request.form['role']
 
         #Verifica la existencia de un empleado por el email
         existing_employee = Employee.query.filter((Employee.email == email)).first()
@@ -51,7 +54,7 @@ def create_employee():
             return redirect(url_for('routes_employees.create_employee'))
 
         # Si no existe, crea el nuevo empleado
-        new_employee = Employee(name=name, surname=surname, email=email, password=password, role=role)
+        new_employee = Employee(name=name, surname=surname, email=email, password=password)
         db.session.add(new_employee)
         db.session.commit()
         flash("Empleado creado exitosamente.", "success")
