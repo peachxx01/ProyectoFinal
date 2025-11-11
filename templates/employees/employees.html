@@ -6,11 +6,17 @@
     <title>Lista de Empleados</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
+      href="{{ url_for('static', filename='css/style.css') }}"
     />
   </head>
   <body class="employees-page">
     <div class="container">
+      <a
+        class="btn comeback"
+        href="{{ url_for('routes_employees.employees_main') }}"
+      >
+        &larr; Volver
+      </a>
       <h2>Lista de Empleados</h2>
       {% with messages = get_flashed_messages(with_categories=true) %} {% if
       messages %}
@@ -20,6 +26,7 @@
         {% endfor %}
       </div>
       {% endif %} {% endwith %}
+
       <a
         class="btn create"
         href="{{ url_for('routes_employees.create_employee') }}"
@@ -34,7 +41,7 @@
             <th>Nombre</th>
             <th>Apellido</th>
             <th>Email</th>
-            <th>Contraseña</th>
+            <th>Rol</th>
             <th>Acciones</th>
           </tr>
         </thead>
@@ -45,7 +52,7 @@
             <td>{{ employee.name }}</td>
             <td>{{ employee.surname }}</td>
             <td>{{ employee.email }}</td>
-            <td>{{ employee.password }}</td>
+            <td>{{ employee.role }}</td>
             <td>
               <a
                 class="btn edit"

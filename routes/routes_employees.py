@@ -1,14 +1,24 @@
 from flask import Blueprint, render_template, redirect, flash, url_for, request
 from models.db import db
 from models.employees import Employee
+from utils.decorators import admin_required
+
 routes_employees = Blueprint ('routes_employees', __name__, url_prefix='/employees')
 
-@routes_employees.route('/')
+@routes_employees.route('/', methods=['GET'])
+@admin_required
+def employees_main():
+    return render_template('employees/main.html')
+
+@routes_employees.route('/getemployees', methods=['GET'])
+@admin_required
 def get_employees():
     employees=Employee.query.all()
-    return render_template('employees.html', employees=employees)
+    return render_template('employees/employees.html', employees=employees)
 
+#ELIMINAR
 @routes_employees.route('/delete/<int:employee_id>', methods= ['POST'])
+@admin_required
 def delete_employee(employee_id): 
     employee = Employee.query.get(employee_id)
     if employee is None:
@@ -21,31 +31,39 @@ def delete_employee(employee_id):
 
 #ACTUALIZAR
 @routes_employees.route('/update/<int:employee_id>', methods=['GET'])
+@admin_required
 def edit_employee(employee_id):
     employee = Employee.query.get(employee_id)
-    return render_template('edit_employee.html', employee=employee)
+    return render_template('employees/edit_employee.html', employee=employee)
 
 @routes_employees.route('/update/<int:employee_id>', methods= ['POST'])
+@admin_required
 def update_employee(employee_id):
     employee = Employee.query.get(employee_id)
     employee.name = request.form['name']
     employee.surname = request.form['surname']
     employee.email = request.form['email']
-    employee.password = request.form['password']
-    #employee.role = request.form['role']
+    employee.role = request.form['role']
+    new_password = request.form.get('password')
+    
+    if new_password:
+        employee.hash_password(new_password)
 
     db.session.commit()
 
     return redirect(url_for('routes_employees.get_employees'))
 
+
+# CREAR
 @routes_employees.route('/create', methods= ['GET','POST'])
+@admin_required
 def create_employee():
     if request.method == 'POST':
         name = request.form['name']
         surname = request.form['surname']
         email = request.form['email']
         password = request.form['password']
-        #role = request.form['role']
+        role = request.form['role']
 
         #Verifica la existencia de un empleado por el email
         existing_employee = Employee.query.filter((Employee.email == email)).first()
@@ -54,10 +72,11 @@ def create_employee():
             return redirect(url_for('routes_employees.create_employee'))
 
         # Si no existe, crea el nuevo empleado
-        new_employee = Employee(name=name, surname=surname, email=email, password=password)
+        new_employee = Employee(name=name, surname=surname, email=email, password=password, role=role)
+        new_employee.hash_password(password)    
         db.session.add(new_employee)
         db.session.commit()
         flash("Empleado creado exitosamente.", "success")
         return redirect(url_for('routes_employees.get_employees'))
 
-    return render_template('create_employee.html')
+    return render_template('employees/create_employee.html')

@@ -5,15 +5,13 @@ class Supply(db.Model):
     name = db.Column(db.String(100), nullable=False)
     category = db.Column(db.String(100), nullable=False) 
     quantity = db.Column(db.Integer, nullable=False)
-    price_unitary = db.Column(db.Float, nullable=False)
-    sell_price = db.Column(db.Float, nullable=True)
+    price = db.Column(db.Float, nullable=True)
 
-    def __init__(self, name, category, quantity, price_unitary, sell_price):
+    def __init__(self, name, category, quantity, price):
         self.name = name
         self.category = category
         self.quantity = quantity
-        self.price_unitary = price_unitary
-        self.sell_price = sell_price
+        self.price = price
     
     def serialize(self):
         return {
@@ -21,6 +19,5 @@ class Supply(db.Model):
             'name': self.name,
             'category': self.category,
             'quantity': self.quantity,
-            'price_unitary': self.price_unitary,
-            'sell_price': self.sell_price
+            'price': self.price
         }
