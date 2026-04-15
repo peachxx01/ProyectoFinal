@@ -6,6 +6,7 @@ from utils.decorators import login_required, user_required
 
 routes_users = Blueprint('routes_users', __name__)
 
+#Mostrar home
 @routes_users.route('/')
 @login_required
 @user_required
@@ -107,7 +108,7 @@ def ensaladas():
 @login_required
 @user_required
 def reservar():
-    user_id = session.get('id')  # obtenés el ID del usuario logeado
+    user_id = session.get('id') 
     reservas_existentes = Reserve.query.filter_by(user_id=user_id).count()
     
     if reservas_existentes >= 3:

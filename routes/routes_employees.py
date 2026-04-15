@@ -5,18 +5,20 @@ from utils.decorators import admin_required
 
 routes_employees = Blueprint ('routes_employees', __name__, url_prefix='/employees')
 
+#Mostrar panel admin
 @routes_employees.route('/', methods=['GET'])
 @admin_required
 def employees_main():
     return render_template('employees/main.html')
 
+#Mostrar los empleados
 @routes_employees.route('/getemployees', methods=['GET'])
 @admin_required
 def get_employees():
     employees=Employee.query.all()
     return render_template('employees/employees.html', employees=employees)
 
-#ELIMINAR
+#Eliminar empleado
 @routes_employees.route('/delete/<int:employee_id>', methods= ['POST'])
 @admin_required
 def delete_employee(employee_id): 
@@ -29,13 +31,14 @@ def delete_employee(employee_id):
     return redirect(url_for('routes_employees.get_employees'))
 
 
-#ACTUALIZAR
+#Mostrar empleado
 @routes_employees.route('/update/<int:employee_id>', methods=['GET'])
 @admin_required
 def edit_employee(employee_id):
     employee = Employee.query.get(employee_id)
     return render_template('employees/edit_employee.html', employee=employee)
 
+#Actualizar datos
 @routes_employees.route('/update/<int:employee_id>', methods= ['POST'])
 @admin_required
 def update_employee(employee_id):
@@ -54,7 +57,7 @@ def update_employee(employee_id):
     return redirect(url_for('routes_employees.get_employees'))
 
 
-# CREAR
+# Crear empleado 
 @routes_employees.route('/create', methods= ['GET','POST'])
 @admin_required
 def create_employee():

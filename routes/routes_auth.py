@@ -4,6 +4,7 @@ from models.employees import Employee
 
 routes_auth = Blueprint('routes_auth', __name__,)
 
+#Login
 @routes_auth.route('/login', methods=['GET', 'POST'] )
 def login():
 
@@ -36,6 +37,7 @@ def login():
             return render_template('login.html', error="Credenciales inválidas",body_class='login-page',title='Inicio Sesion')
     return render_template('login.html', body_class='login-page',title='Inicio Sesion')
 
+#Logout
 @routes_auth.route('/logout')
 def logout():
     session.clear()

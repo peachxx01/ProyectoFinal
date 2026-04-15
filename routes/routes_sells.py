@@ -4,7 +4,7 @@ from models.sell import Sell
 from utils.decorators import admin_required
 routes_sells = Blueprint ('routes_sells', __name__, url_prefix='/sells')
 
-
+#Pequeño grafico de ventas
 @routes_sells.route('/')
 @admin_required
 def get_sells_data():

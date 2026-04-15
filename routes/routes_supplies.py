@@ -8,6 +8,7 @@ available_categories = ['Bebidas', 'Frutas','Verduras', 'Lácteos', 'Carnes', 'H
 
 routes_supplies = Blueprint ('routes_supplies', __name__, url_prefix='/supplies')
 
+#Mostrar insumos y filtrado de categoria
 @routes_supplies.route('/') 
 @admin_required
 def get_supplies():
@@ -25,6 +26,7 @@ def get_supplies():
         category_selected=category
     )
 
+#Crear nuevo insumo
 @routes_supplies.route('/create', methods=['GET', 'POST'])
 @admin_required
 def create_supply():
@@ -58,6 +60,7 @@ def create_supply():
     return render_template('supplies/create_supplies.html', categories=available_categories)
 
 
+#Eliminar insumo
 @routes_supplies.route('/delete/<int:supply_id>', methods=['POST'])
 @admin_required
 def delete_supply(supply_id):
@@ -71,6 +74,7 @@ def delete_supply(supply_id):
     return redirect(url_for('routes_supplies.get_supplies'))
 
 
+#Actualizar insumo
 @routes_supplies.route('/update/<int:supply_id>', methods=['GET', 'POST'])
 @admin_required
 def update_supply(supply_id):
